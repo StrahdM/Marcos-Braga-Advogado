@@ -1,691 +1,1080 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18207326539"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'AW-18207326539');
-
-  function trackWhatsAppClick() {
-      gtag('event', 'conversion', {
-          'send_to': 'AW-18207326539/qlUHCIDK97scEMuC9-lD',
-          'value': 1.0,
-          'currency': 'BRL'
-      });
-  }
-</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marcos Braga - Advogado em Direito da Saúde e Civil</title>
+    <title>Marcos Braga | Advocacia — Patos de Minas, Lagoa Formosa e Todo o Brasil</title>
+    <meta name="description" content="Atuação jurídica técnica e personalizada nas áreas Cível, Trabalhista, Previdenciária, Sucessória, Administrativa e Direito à Saúde. Dr. Marcos Vinícius Braga de Lima — OAB/MG 239.534.">
     
+    <!-- Google Ads Conversion Tracking (Tag Global) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18207326539"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'AW-18207326539');
+
+        /**
+         * Rastreia cliques nos botões de WhatsApp como conversão no Google Ads
+         * e abre o link de atendimento de forma segura.
+         */
+        function trackWhatsAppClick(url) {
+            try {
+                if (typeof gtag === 'function') {
+                    gtag('event', 'conversion', {
+                        'send_to': 'AW-18207326539/whatsapp_click',
+                        'event_callback': function() {}
+                    });
+                }
+            } catch (err) {
+                console.warn('Tracking aviso:', err);
+            }
+            window.open(url, '_blank', 'noopener,noreferrer');
+            return false;
+        }
+    </script>
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#060E1A',
+                            900: '#0B192C',
+                            800: '#132640',
+                            700: '#1D3557'
+                        },
+                        slateDark: '#1E293B',
+                        gold: {
+                            400: '#D4B475',
+                            500: '#C5A059',
+                            600: '#A8843E'
+                        },
+                        canvas: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
 
     <style>
-        :root {
-            --bg-dark: #0f172a;       
-            --bg-light: #1e293b;      
-            --accent: #d4af37;        
-            --accent-light: #fef08a;
-            --text-light: #f8fafc;
-            --text-muted: #94a3b8;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html, body {
-            font-family: 'Lato', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
+        /* Ajustes tipográficos e transições suaves */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
             overflow-x: hidden;
         }
-
-        .content-wrapper {
-            background-color: var(--bg-dark);
-            position: relative;
-            z-index: 2;
+        h1, h2, h3, .font-editorial {
+            font-family: 'Playfair Display', Georgia, serif;
         }
-
-        header {
-            text-align: center;
-            padding: 4rem 0 2rem 0;
-            position: relative;
+        .hero-slide {
+            transition: opacity 0.85s ease-in-out, transform 1.1s ease-out;
         }
-
-        h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 4rem;
-            font-weight: 900;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            background: linear-gradient(to right, var(--accent), var(--accent-light));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0px 10px 20px rgba(212, 175, 55, 0.1);
-            margin-bottom: 0.5rem;
-        }
-
-        h3.oab {
-            font-family: 'Lato', sans-serif;
-            font-size: 1.5rem;
-            color: var(--text-muted);
-            margin-bottom: 1rem;
-            font-weight: 400;
-        }
-
-        .subtitle {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            letter-spacing: 2px;
-            font-weight: 300;
-            text-transform: uppercase;
-        }
-
-        .carousel-container {
-            position: relative;
-            width: 100%;
-            max-width: 1200px;
-            height: 500px;
-            margin: 0 auto 4rem auto;
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            transition: opacity 1s ease-in-out;
-            z-index: 1;
-        }
-
-        .slide.active {
-            opacity: 1;
-            z-index: 2;
-        }
-
-        .slide img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: brightness(0.7);
-        }
-
-        .prev, .next {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(15, 23, 42, 0.6);
-            color: var(--accent);
-            padding: 1rem;
-            border: none;
-            cursor: pointer;
-            font-size: 1.5rem;
-            z-index: 10;
-            transition: all 0.3s;
-        }
-
-        .prev:hover, .next:hover {
-            background: var(--accent);
-            color: var(--bg-dark);
-        }
-
-        .prev { left: 0; }
-        .next { right: 0; }
-
-        .dots-container {
-            position: absolute;
-            bottom: 20px;
-            width: 100%;
-            text-align: center;
-            z-index: 10;
-        }
-
-        .dot {
-            height: 10px;
-            width: 10px;
-            margin: 0 5px;
-            background-color: rgba(255,255,255,0.3);
-            border-radius: 50%;
-            display: inline-block;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .dot.active {
-            background-color: var(--accent);
-            transform: scale(1.3);
-        }
-
-        .about-section {
-            max-width: 1200px;
-            margin: 0 auto 6rem auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-            padding: 0 2rem;
-            overflow: hidden;
-        }
-
-        .about-image {
-            width: 100%;
-            max-width: 400px;
-            overflow: hidden;
-            border-radius: 8px;
-            border: 1px solid #ddd;
-            margin: 0 auto;
-        }
-
-        .profile-img {
-            width: 100%;
-            height: auto;
-            display: block;
-            object-fit: cover;
-        }
-
-        .about-text {
-            background: rgba(30, 41, 59, 0.6);
-            padding: 3rem;
-            border-radius: 4px;
-            border-right: 4px solid var(--accent);
-            transform: translateX(100px);
-            opacity: 0;
-            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .about-text.appear {
-            transform: translateX(20px);
-            opacity: 1;
-        }
-
-        .about-text h3 {
-            font-family: 'Playfair Display', serif;
-            color: var(--accent);
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .about-text p {
-            color: var(--text-muted);
-            line-height: 1.8;
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-        }
-
-        .services-box {
-            max-width: 1200px;
-            margin: 0 auto 6rem auto;
-            padding: 0 2rem;
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            color: var(--text-light);
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .section-title span {
-            color: var(--accent);
-        }
-
-        .services-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .service-item {
-            background: var(--bg-light);
-            padding: 2.5rem 2rem;
-            border-radius: 4px;
-            border-top: 3px solid transparent;
-            transition: all 0.3s ease;
-        }
-
-        .service-item:hover {
-            transform: translateY(-10px);
-            border-top: 3px solid var(--accent);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-
-        .service-item i {
-            color: var(--accent);
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .service-item h3 {
-            color: var(--text-light);
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
-        }
-
-        .service-item p {
-            font-size: 1rem;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        .faq-section {
-            max-width: 1000px;
-            margin: 0 auto 6rem auto;
-            padding: 0 2rem;
-        }
-
-        .faq-container {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
-        }
-
-        .faq-item {
-            background: var(--bg-light);
-            padding: 2rem;
-            border-radius: 4px;
-            border-left: 2px solid var(--accent);
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.6s ease-out;
-        }
-
-        .faq-item.appear {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .faq-item h3 {
-            color: var(--text-light);
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
-        }
-
-        .faq-item p {
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        .typewriter-section {
-            background: linear-gradient(135deg, var(--bg-dark) 0%, #050811 100%);
-            padding: 6rem 2rem;
-            text-align: center;
-            border-top: 1px solid #1e293b;
-        }
-
-        .typewriter-container h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            color: var(--accent);
-            min-height: 3rem;
-            margin-bottom: 3rem;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-            line-height: 1.4;
-        }
-
-        .cursor {
-            display: inline-block;
-            width: 3px;
-            background-color: var(--accent);
-            animation: blink 0.8s infinite;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        .contact-actions {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 1s ease;
-        }
-
-        .contact-actions.appear {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .contact-btn {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 1rem 2rem;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .contact-btn i {
-            font-size: 1.2rem;
-        }
-
-        .btn-whatsapp { background-color: #25d366; color: #fff; border-color: #25d366; }
-        .btn-email { background-color: var(--bg-light); color: var(--text-light); }
-
-        .contact-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-            filter: brightness(1.1);
-        }
-
-        footer {
-            background-color: #020617;
-            padding: 2rem;
-            text-align: center;
-            position: relative;
-            width: 100%;
-        }
-
-        .copyright {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        .whatsapp-float {
-            position: fixed;
-            width: 60px;
-            height: 60px;
-            bottom: 40px;
-            right: 40px;
-            background-color: #25d366;
-            color: #FFF;
-            border-radius: 50px;
-            text-align: center;
-            font-size: 30px;
-            box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            transition: transform 0.3s ease;
-        }
-
-        .whatsapp-float:hover {
-            transform: scale(1.1);
-            background-color: #128c7e;
-        }
-
-        .slide-content {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 15%;
-            background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-dark) 100%);
-        }
-
-        .slide-content i {
-            font-size: 2.5rem;
-            color: var(--accent);
-            margin-bottom: 1.5rem;
-            opacity: 0.5;
-        }
-
-        .quote-text {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            color: var(--text-light);
-            font-style: italic;
-            line-height: 1.4;
-            margin-bottom: 1.5rem;
-        }
-
-        .quote-author {
-            color: var(--accent);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 768px) {
-            h1 { font-size: 2.5rem; }
-            .about-section { grid-template-columns: 1fr; gap: 2rem; }
-            .about-text { transform: translateX(0); padding: 2rem; }
-            .about-text.appear { transform: translateX(0); }
-            .typewriter-container h2 { font-size: 1.5rem; }
-            .contact-actions { flex-direction: column; align-items: stretch; }
-            .contact-btn { justify-content: center; }
-            .whatsapp-float { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 25px; }
-            .quote-text { font-size: 1.5rem; }
-            .slide-content { padding: 0 10%; }
+        .accordion-content {
+            transition: max-height 0.35s ease, opacity 0.3s ease, padding 0.3s ease;
         }
     </style>
 </head>
-<body>
+<body class="antialiased selection:bg-gold-500 selection:text-white pb-16 md:pb-0">
 
-    <a href="https://wa.me/5534998608592" class="whatsapp-float" target="_blank" onclick="trackWhatsAppClick()">
-        <i class="fab fa-whatsapp"></i>
-    </a>
-
-    <div class="content-wrapper">
-        <header>
-            <h1>Marcos Braga Advocacia</h1>
-            <h3 class="oab">OAB/MG 239.534</h3>
-            <div class="subtitle">Especialidade em Direito da Saúde e Cível</div>
-        </header>
-
-        <main>
-            <section class="carousel-container">
-                <div class="carousel-inner">
-                    <div class="slide active">
-                        <div class="slide-content">
-                            <i class="fas fa-quote-left"></i>
-                            <p class="quote-text">"A justiça não consiste em ser neutro entre o certo e o errado, mas em descobrir o certo e sustentá-lo, onde quer que ele se encontre."</p>
-                            <span class="quote-author">— Theodore Roosevelt.</span>
-                        </div>
-                    </div> 
-                    
-                    <div class="slide">
-                        <img src="img/AdobeStock_783062635.jpg" alt="Escritório">
-                    </div>
-
-                    <div class="slide">
-                        <img src="img/Comarca de Patos de Minas - 2.jpg" alt="Fórum e Justiça">
-                    </div>
-
-                    <div class="slide">
-                        <img src="img/pexels-photo-8292793.jpg" alt="Advogado trabalhando">
-                    </div>
-                </div> 
+    <!-- ==================== HEADER FIXO ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
                 
-                <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
-                <button class="next" onclick="changeSlide(1)">&#10095;</button>
+                <!-- Identidade / Monograma -->
+                <a href="#inicio" class="flex items-center gap-3.5 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-lg border border-gold-500/60 bg-navy-800/80 flex items-center justify-center text-gold-500 group-hover:border-gold-400 transition-colors">
+                        <span class="font-editorial text-xl font-semibold tracking-wider">MB</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-editorial text-lg sm:text-xl font-semibold text-white tracking-wide leading-tight">
+                            Marcos Braga <span class="text-gold-500 font-normal">|</span> Advocacia
+                        </span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-[0.18em] text-slate-300 font-medium mt-0.5">
+                             239.534
+                        </span>
+                    </div>
+                </a>
 
-                <div class="dots-container">
-                    <span class="dot active" onclick="currentSlide(0)"></span>
-                    <span class="dot" onclick="currentSlide(1)"></span>
-                    <span class="dot" onclick="currentSlide(2)"></span>
-                    <span class="dot" onclick="currentSlide(3)"></span>
-                </div>
-            </section>
+                <!-- Navegação Desktop -->
+                <nav class="hidden lg:flex items-center gap-8" aria-label="Navegação principal">
+                    <a href="#inicio" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Início</a>
+                    <a href="#atuacao" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Áreas de Atuação</a>
+                    <a href="#sobre" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Sobre</a>
+                    <a href="#procedimento" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Atendimento</a>
+                    <a href="#faq" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Dúvidas Frequentes</a>
+                </nav>
 
-            <section class="about-section">
-                <div class="about-image">
-                    <img src="img/m2.jpeg" alt="Fotografia Profissional Marcos Braga" class="profile-img">
-                </div>
-                
-                <div class="about-text" id="about-text">
-                    <h3>Quem sou eu</h3>
-                    <p>
-                        Meu nome é Marcos Vinícius, Advogado (OAB/MG nº 239.534). Minha trajetória jurídica é estruturada na união entre o conhecimento técnico e a busca por resultados rápidos. Atuo incisivamente no <strong>Direito da Saúde</strong> e <strong>Direito Civil</strong>, combatendo práticas abusivas e garantindo o acesso aos seus direitos.
-                    </p>
-                    <p>
-                        Seja na obtenção de medicamentos de alto custo negados pelo Estado, ou em ações contra negativas de planos de saúde, trabalho com agilidade (via pedidos liminares) para garantir que a burocracia não coloque a sua saúde ou o seu patrimônio em risco.
-                    </p>
-                </div>
-            </section>
+                <!-- CTA Discreto Desktop + Botão Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/5534998892814?text=Ol%C3%A1%2C%20Dr.%20Marcos.%20Gostaria%20de%20solicitar%20uma%20an%C3%A1lise%20jur%C3%ADdica."
+                       onclick="return trackWhatsAppClick(this.href);"
+                       class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-gold-500/70 bg-gold-500/10 hover:bg-gold-500 text-gold-400 hover:text-navy-950 text-sm font-semibold transition-all duration-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                        <span>Contato Direto</span>
+                    </a>
 
-            <section class="services-box">
-                <h2 class="section-title">Nossas <span>Competências</span></h2>
-                <div class="services-list">
-                    <div class="service-item">
-                        <h3><i class="fas fa-heartbeat"></i> Planos de Saúde</h3>
-                        <p>Atuação contra negativas de cirurgias, exames, internações, home care, cancelamentos indevidos e reajustes abusivos nas mensalidades.</p>
-                    </div>
-                    <div class="service-item">
-                        <h3><i class="fas fa-pills"></i> Medicamentos de Alto Custo</h3>
-                        <p>Ações judiciais para obrigar o SUS ou o plano de saúde a fornecer medicamentos oncológicos, raros e tratamentos específicos não incorporados.</p>
-                    </div>
-                    <div class="service-item">
-                        <h3><i class="fas fa-file-medical"></i> Erro Médico e Odontológico</h3>
-                        <p>Defesa e ações de indenização por danos materiais, morais e estéticos decorrentes de falhas na prestação de serviços de saúde.</p>
-                    </div>
-                    <div class="service-item">
-                        <h3><i class="fas fa-gavel"></i> Direito Civil</h3>
-                        <p>Indenizações em geral, responsabilidade civil, elaboração e revisão de contratos, defesa do consumidor e cobranças judiciais.</p>
-                    </div>
-                    <div class="service-item">
-                        <h3><i class="fas fa-users"></i> Direito de Família</h3>
-                        <p>Acompanhamento de divórcios, fixação e revisão de pensão alimentícia, guarda de menores e inventários.</p>
-                    </div>
-                    <div class="service-item">
-                        <h3><i class="fa-solid fa-bolt"></i> Atendimento Ágil</h3>
-                        <p>Atendimento presencial na região de Patos de Minas e digital em todo o Brasil. Foco em medidas de urgência (liminares) para preservação da saúde.</p>
-                    </div>
+                    <!-- Botão Hambúrguer Mobile -->
+                    <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"
+                            class="lg:hidden p-2.5 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-gold-500">
+                        <span class="sr-only">Abrir menu</span>
+                        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="icon-close" class="hidden w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
                 </div>
-            </section>
-
-            <section class="faq-section">
-                <h2 class="section-title">Perguntas <span>Frequentes</span></h2>
-                <div class="faq-container">
-                    <div class="faq-item">
-                        <h3>O plano de saúde negou minha cirurgia ou exame. O que fazer?</h3>
-                        <p>Guarde a negativa por escrito e os laudos médicos. Com esses documentos, podemos ingressar com uma ação judicial com pedido de liminar para obrigar o plano a custear o tratamento imediatamente.</p>
-                    </div>
-                    <div class="faq-item">
-                        <h3>O SUS ou o plano se recusa a fornecer meu medicamento de alto custo. Posso processar?</h3>
-                        <p>Sim. A saúde é um direito constitucional. Havendo relatório médico fundamentando a necessidade e a urgência do remédio, é possível acionar a Justiça para forçar o fornecimento.</p>
-                    </div>
-                    <div class="faq-item">
-                        <h3>Quais documentos preciso para uma ação de saúde?</h3>
-                        <p>Documentos pessoais (RG/CPF), carteira do plano (se houver), laudo médico detalhado com a CID da doença e a urgência do tratamento, além da recusa formal do plano ou do SUS.</p>
-                    </div>
-                </div>
-            </section>
-            
-            <section class="typewriter-section" id="contact-section">
-                <div class="typewriter-container">
-                    <h2>
-                        <span id="typewriter-text"></span><span class="cursor">&nbsp;</span>
-                    </h2>
-                    
-                    <div class="contact-actions" id="contact-actions">
-                        <a href="https://wa.me/5534998608592" target="_blank" class="contact-btn btn-whatsapp" onclick="trackWhatsAppClick()">
-                            <i class="fab fa-whatsapp"></i> (34) 9 9860-8592
-                        </a>
-                        <a href="mailto:marcoslagoa4928@gmail.com" class="contact-btn btn-email">
-                            <i class="fas fa-envelope"></i> marcoslagoa4928@gmail.com
-                        </a>
-                    </div>
-                </div>
-            </section>
-        </main>
-        
-        <footer>
-            <div class="copyright">
-                <p>&copy; 2026 Marcos Braga Advocacia. Todos os direitos reservados. Patos de Minas, MG - Lagoa Formosa e Região.</p>
             </div>
-        </footer>
+        </div>
+
+        <!-- Drawer Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-950 border-t border-white/10 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#inicio" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-100 hover:bg-navy-800 hover:text-gold-400">Início</a>
+            <a href="#atuacao" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-100 hover:bg-navy-800 hover:text-gold-400">Áreas de Atuação</a>
+            <a href="#sobre" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-100 hover:bg-navy-800 hover:text-gold-400">Sobre o Advogado</a>
+            <a href="#procedimento" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-100 hover:bg-navy-800 hover:text-gold-400">Como Funciona o Atendimento</a>
+            <a href="#faq" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-100 hover:bg-navy-800 hover:text-gold-400">Dúvidas Frequentes</a>
+            <div class="pt-3 border-t border-white/10">
+                <a href="https://wa.me/5534998892814?text=Ol%C3%A1%2C%20Dr.%20Marcos.%20Gostaria%20de%20agendar%20um%20atendimento%20jur%C3%ADdico."
+                   onclick="return trackWhatsAppClick(this.href);"
+                   class="w-full flex items-center justify-center gap-2 px-4 py-3.5 rounded-lg bg-gold-500 text-navy-950 font-semibold text-sm shadow-md">
+                    <span>Iniciar Atendimento pelo WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO CARROSSEL (2 SLIDES) ==================== -->
+    <section id="inicio" class="relative pt-20 bg-navy-950 overflow-hidden select-none">
+        <div id="hero-carousel" class="relative w-full min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] flex items-center">
+            
+            <!-- SLIDE 1 -->
+            <div class="hero-slide absolute inset-0 opacity-100 z-10 flex items-center" data-slide="0">
+                <!-- Imagem Arquitetura Jurídica Institucional com Fallback -->
+                <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920&q=80"
+                     onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/0B192C/C5A059?text=Marcos+Braga+Advocacia';"
+                     alt="Arquitetura jurídica institucional e ambiente sobrio de advocacia"
+                     class="absolute inset-0 w-full h-full object-cover object-center scale-100">
+                <!-- Overlay Degradê Profundo -->
+                <div class="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-900/88 to-navy-950/75"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/40"></div>
+
+                <!-- Conteúdo Slide 1 -->
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-gold-500/40 mb-6">
+                            <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                            <span class="text-xs sm:text-sm font-medium tracking-wider uppercase text-gold-400">
+                                Advocacia Consultiva e Contenciosa
+                            </span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-[3.35rem] font-semibold text-white leading-[1.18] tracking-tight mb-6">
+                            Defesa técnica, estratégia processual e atuação firme na proteção dos seus direitos.
+                        </h1>
+
+                        <p class="text-base sm:text-lg md:text-xl text-slate-200 font-light leading-relaxed mb-9 max-w-2xl">
+                            Atuação jurídica personalizada nas esferas cível, trabalhista, previdenciária, sucessória, administrativa e da saúde.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                            <a href="https://wa.me/5534998892814?text=Ol%C3%A1%2C%20Dr.%20Marcos.%20Gostaria%20de%20solicitar%20uma%20an%C3%A1lise%20jur%C3%ADdica%20do%20meu%20caso."
+                               onclick="return trackWhatsAppClick(this.href);"
+                               class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-base transition-all shadow-lg shadow-black/25">
+                                <span>Solicitar Análise Jurídica</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </a>
+                            <a href="#atuacao"
+                               class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-lg border border-white/25 hover:border-gold-400/70 bg-white/5 hover:bg-white/10 text-white font-medium text-base transition-all">
+                                <span>Conhecer Áreas de Atuação</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2 (Nova Imagem Institucional e Nova Frase) -->
+            <div class="hero-slide absolute inset-0 opacity-0 pointer-events-none z-0 flex items-center" data-slide="1">
+                <!-- Segunda Imagem Institucional / Escritório com Fallback -->
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80"
+                     onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/132640/C5A059?text=Atuacao+Judicial+e+Extrajudicial';"
+                     alt="Escritório de advocacia contemporâneo e sala de reuniões"
+                     class="absolute inset-0 w-full h-full object-cover object-center scale-100">
+                <!-- Overlay Degradê Profundo -->
+                <div class="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-900/88 to-navy-950/75"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/40"></div>
+
+                <!-- Conteúdo Slide 2 -->
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-gold-500/40 mb-6">
+                            <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                            <span class="text-xs sm:text-sm font-medium tracking-wider uppercase text-gold-400">
+                                Atendimento Presencial e 100% Digital
+                            </span>
+                        </div>
+
+                        <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-semibold text-white leading-[1.18] tracking-tight mb-6">
+                            Atuação judicial e extrajudicial com rigor técnico em Patos de Minas, Lagoa Formosa e em todo o país.
+                        </h2>
+
+                        <p class="text-base sm:text-lg md:text-xl text-slate-200 font-light leading-relaxed mb-9 max-w-2xl">
+                            Atendimento direto com o advogado, análise documental minuciosa e acompanhamento processual transparente em cada etapa da demanda.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                            <a href="https://wa.me/5534998892814?text=Ol%C3%A1%2C%20Dr.%20Marcos.%20Gostaria%20de%20conversar%20sobre%20uma%20quest%C3%A3o%20jur%C3%ADdica."
+                               onclick="return trackWhatsAppClick(this.href);"
+                               class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-base transition-all shadow-lg shadow-black/25">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                                </svg>
+                                <span>Falar pelo WhatsApp</span>
+                            </a>
+                            <a href="#sobre"
+                               class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-lg border border-white/25 hover:border-gold-400/70 bg-white/5 hover:bg-white/10 text-white font-medium text-base transition-all">
+                                <span>Conhecer o Escritório</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controles do Carrossel (Setas Laterais Desktop e Barra Inferior) -->
+            <button id="prev-slide" type="button" aria-label="Slide anterior"
+                    class="hidden md:flex absolute left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-navy-950/60 hover:bg-gold-500 text-white hover:text-navy-950 border border-white/15 items-center justify-center transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
+
+            <button id="next-slide" type="button" aria-label="Próximo slide"
+                    class="hidden md:flex absolute right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-navy-950/60 hover:bg-gold-500 text-white hover:text-navy-950 border border-white/15 items-center justify-center transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+            </button>
+
+            <!-- Indicadores e Setas Compactas no Mobile -->
+            <div class="absolute bottom-6 left-0 right-0 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+                <div class="flex items-center gap-2.5" role="tablist" aria-label="Seleção de slides">
+                    <button type="button" data-indicator="0" aria-label="Ir para o slide 1"
+                            class="carousel-dot h-2 w-10 rounded-full bg-gold-500 transition-all duration-300"></button>
+                    <button type="button" data-indicator="1" aria-label="Ir para o slide 2"
+                            class="carousel-dot h-2 w-4 rounded-full bg-white/35 hover:bg-white/60 transition-all duration-300"></button>
+                </div>
+
+                <div class="flex md:hidden items-center gap-2">
+                    <button id="prev-slide-mobile" type="button" aria-label="Slide anterior"
+                            class="w-10 h-10 rounded-lg bg-navy-900/80 border border-white/15 text-white flex items-center justify-center active:bg-gold-500 active:text-navy-950">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <button id="next-slide-mobile" type="button" aria-label="Próximo slide"
+                            class="w-10 h-10 rounded-lg bg-navy-900/80 border border-white/15 text-white flex items-center justify-center active:bg-gold-500 active:text-navy-950">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FAIXA DE CREDENCIAIS INSTITUCIONAIS ==================== -->
+    <section class="bg-navy-900 border-y border-white/10 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-left divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+                <div class="flex items-center justify-center sm:justify-start gap-3.5 pt-2 sm:pt-0">
+                    <div class="w-10 h-10 rounded-lg bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-gold-400 font-semibold">Registro Profissional</p>
+                        <p class="text-sm text-white font-medium">Inscrito na OAB/MG sob o nº 239.534</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center sm:justify-start sm:pl-6 gap-3.5 pt-4 sm:pt-0">
+                    <div class="w-10 h-10 rounded-lg bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-gold-400 font-semibold">Atuação Regional</p>
+                        <p class="text-sm text-white font-medium">Patos de Minas e Lagoa Formosa — MG</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center sm:justify-start sm:pl-6 gap-3.5 pt-4 sm:pt-0">
+                    <div class="w-10 h-10 rounded-lg bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-gold-400 font-semibold">Alcance Nacional</p>
+                        <p class="text-sm text-white font-medium">Atendimento Digital e Processo Eletrônico</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: ÁREAS DE ATUAÇÃO (6 CARDS GENERALISTAS) ==================== -->
+    <section id="atuacao" class="py-20 sm:py-24 bg-canvas">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho da Seção -->
+            <div class="max-w-3xl mb-14">
+                <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-gold-600 mb-3">
+                    Especialidades e Demandas
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-semibold text-navy-900 leading-tight mb-4">
+                    Áreas de Atuação Jurídica
+                </h2>
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                    Estrutura jurídica abrangente para atender pessoas físicas, trabalhadores, servidores públicos e famílias com diagnóstico técnico preciso e condução estratégica em cada ramo do Direito.
+                </p>
+            </div>
+
+            <!-- Grid Responsivo de 6 Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+                <!-- Card 1: Direito Cível e do Consumidor -->
+                <article class="group bg-white rounded-xl p-7 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-gold-500/60 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0 0 12 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52 2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 0 1-2.031.352 5.988 5.988 0 0 1-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971Zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0 2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 0 1-2.031.352 5.989 5.989 0 0 1-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971Z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-navy-900 mb-3">
+                            Direito Cível e do Consumidor
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                            Ações indenizatórias por danos morais e materiais, revisão e rescisão contratual, cobranças indevidas, negativação abusiva, reconhecimento de prescrição de débitos e tutela de provas digitais.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5534998892814?text=Ol%C3%A1%2C%20Dr.%20Marcos.%20Gostaria%20de%20orienta%C3%A7%C3%A3o%20sobre%20uma%20quest%C3%A3o%20de%20Direito%20C%C3%ADvel%20ou%20Consumidor."
+                       onclick="return trackWhatsAppClick(this.href);"
+                       class="inline-flex items-center gap-2 text-sm font-semibold text-navy-900 group-hover:text-gold-600 transition-colors pt-2 border-t border-slate-100">
+                        <span>Consultar sobre este tema</span>
+                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </article>
+
+                <!-- Card 2: Direito do Trabalho -->
+                <article class="group bg-white rounded-xl p-7 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-gold-500/60 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-navy-900 mb-3">
+                            Direito do Trabalho
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                            Reclamações trabalhistas, rescisão indireta do contrato de trabalho, cobrança de verbas rescisórias retidas, apuração de horas extras, adicionais e defesa técnica dos direitos do trabalhador.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5534998892814?text=Ol%C3%A1%2C%20Dr.%20Marcos.%20Gostaria%20de%20orienta%C3%A7%C3%A3o%20sobre%20uma%20quest%C3%A3o%20de%20Direito%20do%20Trabalho."
+                       onclick="return trackWhatsAppClick(this.href);"
+                       class="inline-flex items-center gap-2 text-sm font-semibold text-navy-900 group-hover:text-gold-600 transition-colors pt-2 border-t border-slate-100">
+                        <span>Consultar sobre este tema</span>
+                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </article>
+
+                <!-- Card 3: Direito Previdenciário (INSS) -->
+                <article class="group bg-white rounded-xl p-7 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-gold-500/60 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-navy-900 mb-3">
+                            Direito Previdenciário (INSS)
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                            Concessão e restabelecimento de auxílio por incapacidade temporária, aposentadorias urbanas e rurais, benefício assistencial (BPC/LOAS) e ações contra indeferimentos ou demora injustificada do INSS.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5534998892814?text=Ol%C3%A1%2C%20Dr.%20Marcos.%20Gostaria%20de%20orienta%C3%A7%C3%A3o%20sobre%20um%20benef%C3%ADcio%20do%20INSS%20%2F%20Direito%20Previdenci%C3%A1rio."
+                       onclick="return trackWhatsAppClick(this.href);"
+                       class="inline-flex items-center gap-2 text-sm font-semibold text-navy-900 group-hover:text-gold-600 transition-colors pt-2 border-t border-slate-100">
+                        <span>Consultar sobre este tema</span>
+                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </article>
+
+                <!-- Card 4: Direito de Família e Sucessões -->
+                <article class="group bg-white rounded-xl p-7 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-gold-500/60 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-navy-900 mb-3">
+                            Direito de Família e Sucessões
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                            Inventário extrajudicial em cartório e inventário judicial, partilha de bens urbanos e imóveis rurais, divórcio consensual ou litigioso, fixação e revisão de pensão alimentícia e regulamentação de guarda.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5534998892814?text=Ol%C3%A1%2C%20Dr.%20Marcos.%20Gostaria%20de%20orienta%C3%A7%C3%A3o%20sobre%20invent%C3%A1rio%20ou%20Direito%20de%20Fam%C3%ADlia."
+                       onclick="return trackWhatsAppClick(this.href);"
+                       class="inline-flex items-center gap-2 text-sm font-semibold text-navy-900 group-hover:text-gold-600 transition-colors pt-2 border-t border-slate-100">
+                        <span>Consultar sobre este tema</span>
+                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </article>
+
+                <!-- Card 5: Direito Administrativo e Servidores -->
+                <article class="group bg-white rounded-xl p-7 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-gold-500/60 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-navy-900 mb-3">
+                            Direito Administrativo e Servidores
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                            Reconhecimento de nulidade de contratos temporários irregulares na administração pública, cobrança de depósitos de FGTS para servidores contratados (Tema 916/STF) e defesas administrativas.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5534998892814?text=Ol%C3%A1%2C%20Dr.%20Marcos.%20Gostaria%20de%20orienta%C3%A7%C3%A3o%20sobre%20Direito%20Administrativo%20ou%20direitos%20de%20servidor%20contratado."
+                       onclick="return trackWhatsAppClick(this.href);"
+                       class="inline-flex items-center gap-2 text-sm font-semibold text-navy-900 group-hover:text-gold-600 transition-colors pt-2 border-t border-slate-100">
+                        <span>Consultar sobre este tema</span>
+                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </article>
+
+                <!-- Card 6: Direito à Saúde e Planos de Saúde -->
+                <article class="group bg-white rounded-xl p-7 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-gold-500/60 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-navy-900 mb-3">
+                            Direito à Saúde e Planos de Saúde
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                            Atuação contra negativa de cobertura de cirurgias, exames, terapias multidisciplinares e medicamentos de alto custo, revisão de reajustes abusivos e pedidos judiciais com tutela de urgência (liminar).
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5534998892814?text=Ol%C3%A1%2C%20Dr.%20Marcos.%20Gostaria%20de%20orienta%C3%A7%C3%A3o%20sobre%20Direito%20%C3%A0%20Sa%C3%BAde%20ou%20Plano%20de%20Sa%C3%BAde."
+                       onclick="return trackWhatsAppClick(this.href);"
+                       class="inline-flex items-center gap-2 text-sm font-semibold text-navy-900 group-hover:text-gold-600 transition-colors pt-2 border-t border-slate-100">
+                        <span>Consultar sobre este tema</span>
+                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: SOBRE O ADVOGADO ==================== -->
+    <section id="sobre" class="py-20 sm:py-24 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+                
+                <!-- Coluna Visual / Cartão Institucional -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden bg-navy-900 border border-navy-800 shadow-2xl">
+                      <img src="img/m2.jpeg" alt="Marcos Vinícius Braga de Lima - Advogado" class="w-full h-full object-cover object-top">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-transparent"></div>
+                        
+                        <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+                            <div class="inline-block px-3 py-1 rounded bg-gold-500 text-navy-950 text-xs font-bold uppercase tracking-wider mb-2">
+                                OAB/MG 239.534
+                            </div>
+                            <h3 class="text-2xl font-semibold text-white">
+                                Marcos Vinícius Braga de Lima
+                            </h3>
+                            <p class="text-sm text-slate-300 mt-1">
+                                Advogado • Pós-graduado em Processo Civil
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Textual -->
+                <div class="lg:col-span-7">
+                    <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-gold-600 mb-3">
+                        Trajetória e Compromisso Técnico
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-semibold text-navy-900 leading-tight mb-6">
+                        Rigor processual, clareza na comunicação e atendimento próximo ao cliente.
+                    </h2>
+
+                    <div class="space-y-4 text-base text-slate-600 leading-relaxed mb-8">
+                        <p>
+                            Com atuação pautada pela técnica jurídica e pela transparência, <strong class="text-navy-900 font-semibold">Marcos Vinícius Braga de Lima (OAB/MG 239.534)</strong> é Pós-graduado em Processo Civil e reúne <strong class="text-navy-900 font-semibold">5 anos de experiência prévia na área jurídica</strong>, com sólida vivência em contencioso estratégico, compliance e proteção de dados (LGPD).
+                        </p>
+                        <p>
+                            Essa base multidisciplinar permite conduzir desde demandas cíveis, trabalhistas, previdenciárias e de servidores públicos até inventários e ações urgentes de saúde, sempre com análise documental detalhada antes da propositura de qualquer medida judicial ou extrajudicial.
+                        </p>
+                        <p>
+                            O escritório oferece <strong class="text-navy-900 font-semibold">atendimento presencial em Patos de Minas e Lagoa Formosa (MG)</strong>, além de estrutura completa para <strong class="text-navy-900 font-semibold">atendimento 100% digital com assinatura eletrônica</strong> para clientes em qualquer estado do Brasil.
+                        </p>
+                    </div>
+
+                    <!-- Destaques em Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <div class="p-4 rounded-xl bg-canvas border border-slate-200 flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-navy-900">Especialização em Processo Civil</h4>
+                                <p class="text-xs text-slate-600 mt-1">Condução estratégica de petições, tutelas de urgência e recursos.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-canvas border border-slate-200 flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-navy-900">Compliance, LGPD e Sigilo</h4>
+                                <p class="text-xs text-slate-600 mt-1">Tratamento seguro de documentos e assinatura eletrônica validada.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/5534998892814?text=Ol%C3%A1%2C%20Dr.%20Marcos.%20Gostaria%20de%20agendar%20um%20atendimento%20presencial%20ou%20online."
+                       onclick="return trackWhatsAppClick(this.href);"
+                       class="inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm sm:text-base transition-all shadow-md">
+                        <span>Agendar Atendimento com o Advogado</span>
+                        <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: COMO FUNCIONA O ATENDIMENTO ==================== -->
+    <section id="procedimento" class="py-20 sm:py-24 bg-navy-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-gold-400 mb-3">
+                    Fluxo de Trabalho
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-semibold text-white leading-tight mb-4">
+                    Como Funciona o Atendimento
+                </h2>
+                <p class="text-base sm:text-lg text-slate-300">
+                    Um método estruturado para garantir agilidade, segurança documental e clareza em todas as fases do seu caso.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Etapa 1 -->
+                <div class="relative rounded-2xl bg-navy-800/70 border border-white/10 p-8 hover:border-gold-500/50 transition-colors">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-editorial text-4xl font-bold text-gold-500">01</span>
+                        <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-gold-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">
+                        Triagem e Relato do Caso
+                    </h3>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        Primeiro contato pelo WhatsApp ou atendimento presencial em Patos de Minas e Lagoa Formosa para compreender os fatos, prazos envolvidos e a urgência da sua demanda.
+                    </p>
+                </div>
+
+                <!-- Etapa 2 -->
+                <div class="relative rounded-2xl bg-navy-800/70 border border-white/10 p-8 hover:border-gold-500/50 transition-colors">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-editorial text-4xl font-bold text-gold-500">02</span>
+                        <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-gold-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.125 2.25h-4.5c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125v-9M10.125 2.25h.375a9 9 0 0 1 9 9v.375M10.125 2.25A3.375 3.375 0 0 1 13.5 5.625v1.5c0 .621.504 1.125 1.125 1.125h1.5a3.375 3.375 0 0 1 3.375 3.375M9 15l2.25 2.25L15 12"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">
+                        Análise Técnica Documental e Estratégia
+                    </h3>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        Avaliação criteriosa das provas, contratos, laudos ou registros funcionais, com apresentação objetiva da viabilidade jurídica, riscos e alternativas cabíveis.
+                    </p>
+                </div>
+
+                <!-- Etapa 3 -->
+                <div class="relative rounded-2xl bg-navy-800/70 border border-white/10 p-8 hover:border-gold-500/50 transition-colors">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-editorial text-4xl font-bold text-gold-500">03</span>
+                        <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-gold-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">
+                        Atuação Judicial ou Extrajudicial Transparente
+                    </h3>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        Formalização digital segura, protocolo ágil em juízo ou cartório e comunicação contínua sobre cada movimentação e decisão proferida no processo.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: PERGUNTAS FREQUENTES (FAQ ACORDEÃO) ==================== -->
+    <section id="faq" class="py-20 sm:py-24 bg-canvas">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-gold-600 mb-3">
+                    Esclarecimentos
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-semibold text-navy-900 leading-tight mb-4">
+                    Perguntas Frequentes
+                </h2>
+                <p class="text-base sm:text-lg text-slate-600">
+                    Respostas objetivas sobre o funcionamento do escritório e as principais demandas atendidas.
+                </p>
+            </div>
+
+            <div class="space-y-4" id="faq-accordion">
+
+                <!-- FAQ 1 -->
+                <div class="faq-item bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="text-base sm:text-lg font-semibold text-navy-900">
+                            Como funciona o atendimento 100% online para outras cidades e estados?
+                        </span>
+                        <svg class="faq-icon w-5 h-5 text-gold-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-panel hidden px-6 pb-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                        Como praticamente todos os processos judiciais e procedimentos extrajudiciais hoje tramitam em meio eletrônico (PJe, eproc, e-Notariado), todo o atendimento pode ser realizado à distância. Realizamos reuniões por chamada de vídeo ou WhatsApp, recebemos a documentação digitalizada com total sigilo e enviamos procuração e contrato para assinatura eletrônica com validade jurídica em todo o território nacional. Para quem está em Patos de Minas ou Lagoa Formosa (MG), também disponibilizamos atendimento presencial agendado.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="text-base sm:text-lg font-semibold text-navy-900">
+                            Quais documentos preciso reunir para a análise inicial do meu caso?
+                        </span>
+                        <svg class="faq-icon w-5 h-5 text-gold-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-panel hidden px-6 pb-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                        Para a primeira conversa, basta um breve resumo do ocorrido e os principais registros que você já possuir (como contratos, notificações, protocolos de atendimento, laudos médicos, carteira de trabalho, extratos do INSS ou certidões). Durante a triagem, o advogado indicará exatamente quais documentos complementares são necessários para fundamentar o pedido.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="text-base sm:text-lg font-semibold text-navy-900">
+                            Quando é possível fazer um inventário extrajudicial em cartório?
+                        </span>
+                        <svg class="faq-icon w-5 h-5 text-gold-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-panel hidden px-6 pb-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                        O inventário extrajudicial em Tabelionato de Notas é possível quando há consenso entre os herdeiros quanto à partilha dos bens e acompanhamento obrigatório por advogado. Atualmente, mesmo havendo testamento ou herdeiros menores/incapazes, existem caminhos normativos que permitem a via extrajudicial mediante observância dos requisitos legais e manifestação do Ministério Público. Caso haja litígio entre herdeiros, conduzimos o inventário pela via judicial.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="text-base sm:text-lg font-semibold text-navy-900">
+                            Servidores públicos contratados temporariamente têm direito ao FGTS?
+                        </span>
+                        <svg class="faq-icon w-5 h-5 text-gold-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-panel hidden px-6 pb-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                        Conforme entendimento consolidado pelo Supremo Tribunal Federal (Tema 916), quando o contrato temporário com a Administração Pública é declarado nulo por desvirtuamento da finalidade temporária ou sucessivas renovações sem concurso público, o trabalhador faz jus ao recebimento dos depósitos de FGTS correspondentes ao período trabalhado, observada a prescrição quinquenal.
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="text-base sm:text-lg font-semibold text-navy-900">
+                            O INSS negou ou cessou meu benefício por incapacidade. O que pode ser feito?
+                        </span>
+                        <svg class="faq-icon w-5 h-5 text-gold-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-panel hidden px-6 pb-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                        Diante do indeferimento administrativo ou da alta programada mesmo persistindo a incapacidade laboral, é possível ingressar com ação judicial para realização de perícia médica imparcial por especialista nomeado pelo juízo, pleiteando o restabelecimento do benefício e o pagamento das parcelas atrasadas desde a cessação ou requerimento.
+                    </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="faq-item bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="text-base sm:text-lg font-semibold text-navy-900">
+                            Como funciona o pedido de liminar em casos de negativa de plano de saúde?
+                        </span>
+                        <svg class="faq-icon w-5 h-5 text-gold-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-panel hidden px-6 pb-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                        Havendo prescrição médica fundamentada e comprovada a recusa abusiva da operadora de saúde para cirurgia, exame, terapia ou medicamento indispensável ao tratamento, formulamos pedido de tutela provisória de urgência (liminar), que costuma ser apreciado pelo juiz em prazo célere para determinar a autorização imediata do procedimento.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CHAMADA FINAL / CONTATO DIRETO ==================== -->
+    <section class="py-16 sm:py-20 bg-navy-950 border-t border-white/10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-gold-400 mb-3">
+                Atendimento Jurídico Personalizado
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-semibold text-white leading-tight mb-5">
+                Precisa de orientação jurídica segura para o seu caso?
+            </h2>
+            <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-9 leading-relaxed">
+                Entre em contato diretamente pelo WhatsApp para relatar sua situação e agendar uma análise técnica com o Dr. Marcos Vinícius Braga de Lima.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://wa.me/5534998892814?text=Ol%C3%A1%2C%20Dr.%20Marcos.%20Gostaria%20de%20agendar%20uma%20an%C3%A1lise%20jur%C3%ADdica."
+                   onclick="return trackWhatsAppClick(this.href);"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-base transition-all shadow-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>
+                    <span>WhatsApp: (34) 99889-2814</span>
+                </a>
+                <a href="tel:+5534998892814"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-lg border border-white/20 hover:border-gold-400/60 bg-white/5 text-white font-medium text-base transition-all">
+                    <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/>
+                    </svg>
+                    <span>Ligar Agora</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RODAPÉ INSTITUCIONAL (PROVIMENTO 205/2021 OAB) ==================== -->
+    <footer class="bg-navy-900 text-slate-300 border-t border-white/10 pt-14 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                
+                <!-- Coluna 1: Identificação -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg border border-gold-500/60 bg-navy-800 flex items-center justify-center text-gold-500">
+                            <span class="font-editorial text-base font-semibold">MB</span>
+                        </div>
+                        <div>
+                            <p class="font-editorial text-lg font-semibold text-white leading-none">Marcos Braga | Advocacia</p>
+                            <p class="text-xs text-gold-400 tracking-wider uppercase mt-1">OAB/MG 239.534</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Marcos Vinícius Braga de Lima — Advocacia consultiva e contenciosa pautada pela ética profissional, rigor técnico e transparência.
+                    </p>
+                </div>
+
+                <!-- Coluna 2: Localização e Contato -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Bases de Atendimento e Contato</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-gold-400 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/>
+                            </svg>
+                            <span>Patos de Minas e Lagoa Formosa — Minas Gerais</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-gold-400 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3"/>
+                            </svg>
+                            <span>Atendimento Digital em todo o Brasil</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-gold-400 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/>
+                            </svg>
+                            <a href="https://wa.me/5534998892814" onclick="return trackWhatsAppClick(this.href);" class="hover:text-gold-400 transition-colors">
+                                WhatsApp e Telefone: (34) 99889-2814
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Links Rápidos -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Navegação</h4>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li><a href="#inicio" class="hover:text-gold-400 transition-colors">Início</a></li>
+                        <li><a href="#atuacao" class="hover:text-gold-400 transition-colors">Áreas de Atuação</a></li>
+                        <li><a href="#sobre" class="hover:text-gold-400 transition-colors">Sobre o Advogado</a></li>
+                        <li><a href="#procedimento" class="hover:text-gold-400 transition-colors">Como Funciona o Atendimento</a></li>
+                        <li><a href="#faq" class="hover:text-gold-400 transition-colors">Dúvidas Frequentes</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Nota Ética Provimento 205/2021 OAB -->
+            <div class="pt-8 text-xs text-slate-400 space-y-3 leading-relaxed">
+                <p>
+                    <strong class="text-slate-300">Aviso Informativo (Provimento nº 205/2021 do Conselho Federal da OAB):</strong> Este portal possui caráter estritamente informativo e institucional, em conformidade com o Código de Ética e Disciplina da Ordem dos Advogados do Brasil, não configurando captação indevida de clientela, promessa de resultado ou mercantilização da advocacia. Cada caso concreto exige análise jurídica individualizada.
+                </p>
+                <p class="text-slate-500">
+                    © <span id="current-year">2026</span> Marcos Vinícius Braga de Lima — OAB/MG 239.534. Todos os direitos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BARRA INFERIOR FIXA MOBILE (STICKY BOTTOM BAR) ==================== -->
+    <div class="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-navy-950/95 backdrop-blur-md border-t border-white/15 px-3 py-2.5 shadow-[0_-8px_24px_rgba(0,0,0,0.35)]">
+        <div class="grid grid-cols-2 gap-2.5">
+            <a href="https://wa.me/5534998892814?text=Ol%C3%A1%2C%20Dr.%20Marcos.%20Gostaria%20de%20solicitar%20uma%20an%C3%A1lise%20jur%C3%ADdica."
+               onclick="return trackWhatsAppClick(this.href);"
+               class="flex items-center justify-center gap-2 py-3 px-3 rounded-lg bg-gold-500 active:bg-gold-400 text-navy-950 font-bold text-xs sm:text-sm shadow">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                <span>WhatsApp</span>
+            </a>
+
+            <a href="tel:+5534998892814"
+               class="flex items-center justify-center gap-2 py-3 px-3 rounded-lg bg-navy-800 active:bg-navy-700 border border-white/15 text-white font-semibold text-xs sm:text-sm">
+                <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/>
+                </svg>
+                <span>Ligar Agora</span>
+            </a>
+        </div>
     </div>
 
+    <!-- ==================== SCRIPTS DE INTERAÇÃO ==================== -->
     <script>
-        let slideIndex = 0;
-        const slides = document.querySelectorAll('.slide');
-        const dots = document.querySelectorAll('.dot');
-
-        function showSlides(n) {
-            slides.forEach(slide => slide.classList.remove('active'));
-            dots.forEach(dot => dot.classList.remove('active'));
-
-            slideIndex = n >= slides.length ? 0 : n < 0 ? slides.length - 1 : n;
-
-            slides[slideIndex].classList.add('active');
-            dots[slideIndex].classList.add('active');
-        }
-
-        function changeSlide(n) { showSlides(slideIndex + n); }
-        function currentSlide(n) { showSlides(n); }
-        
-        setInterval(() => changeSlide(1), 6000);
-
-        const observerOptions = { threshold: 0.2 };
-
-        const scrollObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('appear');
-                    scrollObserver.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        const aboutText = document.getElementById('about-text');
-        if (aboutText) scrollObserver.observe(aboutText);
-
-        const faqItems = document.querySelectorAll('.faq-item');
-        faqItems.forEach((item, index) => {
-            item.style.transitionDelay = `${index * 0.15}s`;
-            scrollObserver.observe(item);
-        });
-
-        const textToType = "A saúde e os seus direitos não podem esperar. Entre em contato e receba uma análise estratégica do seu caso.";
-        const typeElement = document.getElementById("typewriter-text");
-        const contactActions = document.getElementById("contact-actions");
-        let typeIndex = 0;
-        let typingStarted = false;
-
-        function typeWriter() {
-            if (typeIndex < textToType.length) {
-                typeElement.innerHTML += textToType.charAt(typeIndex);
-                typeIndex++;
-                setTimeout(typeWriter, 40); 
-            } else {
-                contactActions.classList.add("appear");
+        document.addEventListener('DOMContentLoaded', function() {
+            // Atualiza o ano no rodapé
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
             }
-        }
 
-        const typeSectionObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !typingStarted) {
-                    typingStarted = true;
-                    typeWriter();
+            // 1. Controle do Menu Mobile
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-open');
+            const iconClose = document.getElementById('icon-close');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    iconOpen.classList.add('hidden');
+                    iconClose.classList.remove('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
                 }
-            });
-        }, { threshold: 0.5 }); 
+            }
 
-        const contactSection = document.getElementById("contact-section");
-        if (contactSection) {
-            typeSectionObserver.observe(contactSection);
-        }
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            }
+
+            mobileLinks.forEach(function(link) {
+                link.addEventListener('click', function() {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+
+            // 2. Carrossel Hero (2 Slides com Navegação, Autoplay e Swipe Touch)
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.carousel-dot');
+            const carouselContainer = document.getElementById('hero-carousel');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+            let autoplayTimer = null;
+
+            function showSlide(index) {
+                currentSlide = (index + totalSlides) % totalSlides;
+
+                slides.forEach(function(slide, i) {
+                    if (i === currentSlide) {
+                        slide.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
+                        slide.classList.add('opacity-100', 'z-10');
+                    } else {
+                        slide.classList.remove('opacity-100', 'z-10');
+                        slide.classList.add('opacity-0', 'pointer-events-none', 'z-0');
+                    }
+                });
+
+                dots.forEach(function(dot, i) {
+                    if (i === currentSlide) {
+                        dot.classList.remove('w-4', 'bg-white/35');
+                        dot.classList.add('w-10', 'bg-gold-500');
+                    } else {
+                        dot.classList.remove('w-10', 'bg-gold-500');
+                        dot.classList.add('w-4', 'bg-white/35');
+                    }
+                });
+            }
+
+            function nextSlide() {
+                showSlide(currentSlide + 1);
+            }
+
+            function prevSlide() {
+                showSlide(currentSlide - 1);
+            }
+
+            function resetAutoplay() {
+                if (autoplayTimer) clearInterval(autoplayTimer);
+                autoplayTimer = setInterval(nextSlide, 7500);
+            }
+
+            const btnNext = document.getElementById('next-slide');
+            const btnPrev = document.getElementById('prev-slide');
+            const btnNextMob = document.getElementById('next-slide-mobile');
+            const btnPrevMob = document.getElementById('prev-slide-mobile');
+
+            if (btnNext) btnNext.addEventListener('click', function() { nextSlide(); resetAutoplay(); });
+            if (btnPrev) btnPrev.addEventListener('click', function() { prevSlide(); resetAutoplay(); });
+            if (btnNextMob) btnNextMob.addEventListener('click', function() { nextSlide(); resetAutoplay(); });
+            if (btnPrevMob) btnPrevMob.addEventListener('click', function() { prevSlide(); resetAutoplay(); });
+
+            dots.forEach(function(dot) {
+                dot.addEventListener('click', function() {
+                    const target = parseInt(this.getAttribute('data-indicator'), 10);
+                    showSlide(target);
+                    resetAutoplay();
+                });
+            });
+
+            // Suporte a gestos Touch/Swipe no Hero
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            if (carouselContainer) {
+                carouselContainer.addEventListener('touchstart', function(e) {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+
+                carouselContainer.addEventListener('touchend', function(e) {
+                    touchEndX = e.changedTouches[0].screenX;
+                    const diff = touchStartX - touchEndX;
+                    if (Math.abs(diff) > 45) {
+                        if (diff > 0) {
+                            nextSlide();
+                        } else {
+                            prevSlide();
+                        }
+                        resetAutoplay();
+                    }
+                }, { passive: true });
+            }
+
+            resetAutoplay();
+
+            // 3. Acordeão Interativo (FAQ)
+            const faqTriggers = document.querySelectorAll('.faq-trigger');
+            faqTriggers.forEach(function(trigger) {
+                trigger.addEventListener('click', function() {
+                    const item = this.closest('.faq-item');
+                    const panel = item.querySelector('.faq-panel');
+                    const icon = item.querySelector('.faq-icon');
+                    const isOpen = !panel.classList.contains('hidden');
+
+                    // Fecha os demais itens para manter a leitura limpa
+                    document.querySelectorAll('.faq-panel').forEach(function(p) {
+                        p.classList.add('hidden');
+                    });
+                    document.querySelectorAll('.faq-icon').forEach(function(ic) {
+                        ic.classList.remove('rotate-180');
+                    });
+
+                    if (!isOpen) {
+                        panel.classList.remove('hidden');
+                        icon.classList.add('rotate-180');
+                    }
+                });
+            });
+        });
     </script>
 </body>
 </html>
